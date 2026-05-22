@@ -10,8 +10,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                
-                git branch: 'main', url: 'https://github.com/mmagdyy1/Crypto-Tracker.git'
+                checkout scm
             }
         }
 
@@ -55,11 +54,11 @@ pipeline {
     }
 
     post {
-        success { 
-            echo '✅ Crypto Dashboard Deployed Successfully!' 
+        success {
+            echo '✅ Crypto Dashboard Deployed Successfully!'
         }
-        failure { 
-            echo '❌ Pipeline failed! Check the logs.' 
+        failure {
+            echo '❌ Pipeline failed! Check the logs.'
         }
     }
 }
